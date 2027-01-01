@@ -1,24 +1,17 @@
-# Bixbite Legacy ($BIX)
+# Depleted Gems RWA
 
-Fixed-supply RWA token backed by certified red beryl from the closed Wah Wah Mountains mine in Utah, USA.
+Fixed-supply RWA token ecosystem backed by certified gemstones from depleted and discontinued mines. Six tokens: $BIX, $BENI, $ALEX, $LARI, $PARA, $TANZ. Cross-chain Ethereum ↔ BSC ↔ Solana.
 
-## Files (root)
+## Pages (root)
+index.html, tokens.html, token-bix.html, energy.html, carbon.html, gems.html, ai.html, invest.html, buy.html, whitepaper.html
 
-- `index.html`
-- `bix_logo_512.png`
-- `bix_geckoterminal_banner_1200x630.png`
-- `bix_hero_bg_1920x1080.png`
-- `bix_og_1200x630.png`
-- `bix_card_1080x1080.png`
-- `bix_favicon_256.png`
-- `bix_favicon_64.png`
-- `bix.json`
-- `GemToken.sol`
-- `create-token.sh`
+## Core
+style.css, theme.js, counters.js, confetti.js, ticker.js, certificate.js, data-*.js
 
-## Links
+## Contracts
+bix.json, GemToken.sol, create-token.sh
 
-- GeckoTerminal BIX/USDT
-- GeckoTerminal BIX/USDC
-- Uniswap
-- OpenSea
+## Contact
+blackrocktokens@gmail.com
+
+Not financial advice. DYOR.
