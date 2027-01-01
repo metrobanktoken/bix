@@ -16,24 +16,35 @@
   </nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
+
+<div class="contract-bar">
+  <b>$BIX Contract (Solana):</b> <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
+  <a class="btn" href="buy.html">Buy $BIX first →</a>
+</div>
+
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
+<header class="hero hero-bg" style="background-image:url('tokens_bg_1920x1080.png')">
+  <h1>ALL <span>TOKENS</span></h1>
+  <p class="tag">Six fixed-supply RWA tokens backed by certified gemstones.</p>
+</header>
+
 <div class="dgr-main">
+  <img src="tokens_banner_1920x1080.png" alt="Tokens banner" class="page-banner">
   <section class="section">
-    <h2>All Ecosystem Tokens</h2>
-    <p class="lead">Six fixed-supply RWA tokens, each backed by a certified gemstone from a depleted or discontinued mine.</p>
+    <h2>Ecosystem Tokens</h2>
+    <p class="lead">Each token is backed by a certified gemstone from a depleted or discontinued mine.</p>
     <div class="grid-2" id="tokens-list"></div>
   </section>
 </div>
 
+<div id="dgr-bottom-ticker"></div>
 <footer>
-  Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a>
+  Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+  $BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
 </footer>
 
-<script src="theme.js"></script>
-<script src="counters.js"></script>
-<script src="ticker.js"></script>
-<script src="data-tokens.js"></script>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="ticker-bottom.js"></script><script src="data-tokens.js"></script>
 <script>
 (function(){
   const c=document.getElementById('tokens-list');
@@ -46,7 +57,8 @@
       <div class="sub">Origin: ${t.origin}</div>
       <div class="sub">Status: ${t.status}</div>
       <div class="sub">Supply: ${t.supply} · Decimals: ${t.decimals}</div>
-      ${t.pools?`<div style="margin-top:10px">${t.pools.map(p=>`<a class="btn" style="margin:4px;display:inline-block" href="${p.url}" target="_blank">${p.name}</a>`).join('')}</div>`:''}
+      ${t.pools?`<div class="actions">${t.pools.map(p=>`<a class="btn" href="${p.url}" target="_blank">${p.name}</a>`).join('')}</div>`:''}
+      <div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div>
     </div>`).join('');
 })();
 </script>
