@@ -9,6 +9,28 @@
 <meta property="og:description" content="RWA token ecosystem for depleted gemstones, green energy, carbon credits, AI and Islamic finance.">
 <meta property="og:image" content="index_og_1200x630.png">
 <link rel="stylesheet" href="style.css">
+<style>
+  .hero-bg{
+    background-image:url('index_hero_1920x1080.png');
+    background-size:cover;
+    background-position:center;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-bg::before{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,11,15,.75),rgba(11,11,15,.35));
+    pointer-events:none;
+  }
+  html[data-theme="light"] .hero-bg::before{
+    background:linear-gradient(180deg,rgba(247,245,239,.8),rgba(247,245,239,.4));
+  }
+  .hero{position:relative;z-index:1}
+  .og-preview{
+    max-width:100%;border:1px solid var(--line);border-radius:14px;
+    margin-top:16px;
+  }
+</style>
 </head>
 <body>
 <header class="dgr-header">
@@ -31,7 +53,7 @@
 
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
-<header class="hero">
+<header class="hero hero-bg">
   <h1>DEPLETED <span>GEMS RWA</span></h1>
   <p class="tag">Fixed-supply RWA tokens backed by certified gemstones from depleted and discontinued mines.</p>
   <div class="badge">ETHEREUM ↔ BSC ↔ SOLANA</div>
@@ -58,6 +80,12 @@
       <div class="card"><div class="label">Buy Token</div><div class="value">200+ Ways</div><div class="sub"><a href="buy.html">Open →</a></div></div>
     </div>
   </section>
+
+  <section class="section">
+    <h2>Media</h2>
+    <p class="lead">Generated ecosystem media.</p>
+    <img src="index_og_1200x630.png" alt="Depleted Gems RWA OG" class="og-preview">
+  </section>
 </div>
 
 <canvas id="confetti"></canvas>
@@ -73,6 +101,7 @@
 <script src="confetti.js"></script>
 <script src="ticker.js"></script>
 <script src="data-tokens.js"></script>
+<script src="crystal.js"></script>
 <script>
 (function(){
   const g=document.getElementById('token-grid');
