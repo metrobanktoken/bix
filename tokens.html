@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tokens — Depleted Gems RWA</title>
+<title>All Tokens — Depleted Gems RWA</title>
 <link rel="icon" href="favicon_64.png">
 <meta property="og:image" content="tokens_og_1200x630.png">
 <link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
 </head>
 <body>
 <header class="dgr-header">
@@ -43,7 +44,6 @@
     <img id="tokens-icon" alt="Tokens icon" style="width:96px;height:96px;border-radius:14px">
     <img id="tokens-og" alt="Tokens OG" class="og-preview">
   </section>
-
   <section class="section">
     <h2>Ecosystem Tokens</h2>
     <p class="lead">Each token is backed by a certified gemstone from a depleted or discontinued mine.</p>
@@ -78,41 +78,23 @@
         <div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div>
       </div>`).join('');
   }
-
-  // Fallback для медиа: проверяем варианты имён
   function trySet(id, candidates, isBg){
-    const el=document.getElementById(id);
-    if(!el) return;
+    const el=document.getElementById(id); if(!el) return;
     let i=0;
     function next(){
       if(i>=candidates.length) return;
       const url=candidates[i++];
       const probe=new Image();
-      probe.onload=()=>{
-        if(isBg) el.style.backgroundImage=`url('${url}')`;
-        else el.src=url;
-      };
+      probe.onload=()=>{ if(isBg) el.style.backgroundImage=`url('${url}')`; else el.src=url; };
       probe.onerror=next;
       probe.src=url;
     }
     next();
   }
-
-  trySet('hero-tokens', [
-    'tokens_bg_1920x1080.png','tokens_bg.png','tokens_1920x1080.png','tokens_hero_1920x1080.png','tokens_banner_1920x1080.png'
-  ], true);
-
-  trySet('tokens-banner', [
-    'tokens_banner_1920x1080.png','tokens_banner.png','tokens_1920x1080.png','tokens_bg_1920x1080.png'
-  ]);
-
-  trySet('tokens-icon', [
-    'tokens_icon_256.png','tokens_icon.png','tokens_icon_512.png','tokens_logo_512.png','tokens_logo.png'
-  ]);
-
-  trySet('tokens-og', [
-    'tokens_og_1200x630.png','tokens_og.png','tokens_cover_1200x630.png','tokens_card_1080x1080.png'
-  ]);
+  trySet('hero-tokens',['tokens_bg_1920x1080.png','tokens_bg.png','tokens_1920x1080.png','tokens_hero_1920x1080.png','tokens_banner_1920x1080.png'],true);
+  trySet('tokens-banner',['tokens_banner_1920x1080.png','tokens_banner.png','tokens_1920x1080.png','tokens_bg_1920x1080.png']);
+  trySet('tokens-icon',['tokens_icon_256.png','tokens_icon.png','tokens_icon_512.png','tokens_logo_512.png','tokens_logo.png']);
+  trySet('tokens-og',['tokens_og_1200x630.png','tokens_og.png','tokens_cover_1200x630.png','tokens_card_1080x1080.png']);
 })();
 </script>
 </body>
