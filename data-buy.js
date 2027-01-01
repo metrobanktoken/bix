@@ -1,29 +1,157 @@
 window.DGR_BUY = {
-  bank:[
-    'SWIFT','SEPA','SEPA Instant','ACH','Faster Payments (UK)','Wire Transfer','CHAPS','BACS','NEFT (India)','RTGS','PIX (Brazil)','UPI (India)','PayNow (Singapore)','FPS (Hong Kong)','Interac e-Transfer (Canada)','Zelle','Venmo','Cash App','Revolut Bank','Wise Transfer','OFX','Instarem','Remitly','Western Union','MoneyGram'
+  bank: [
+    {name:'SWIFT', url:'https://www.swift.com'},
+    {name:'SEPA', url:'https://www.epc-cep.eu'},
+    {name:'SEPA Instant', url:'https://www.epc-cep.eu'},
+    {name:'ACH', url:'https://www.nacha.org'},
+    {name:'Faster Payments (UK)', url:'https://www.wearepay.uk'},
+    {name:'Wire Transfer', url:'https://www.swift.com'},
+    {name:'CHAPS', url:'https://www.bankofengland.co.uk/payment-and-settlement/chaps'},
+    {name:'BACS', url:'https://www.wearepay.uk'},
+    {name:'NEFT (India)', url:'https://www.rbi.org.in'},
+    {name:'RTGS', url:'https://www.rbi.org.in'},
+    {name:'PIX (Brazil)', url:'https://www.bcb.gov.br'},
+    {name:'UPI (India)', url:'https://www.npci.org.in'},
+    {name:'PayNow (Singapore)', url:'https://www.abs.org.sg'},
+    {name:'FPS (Hong Kong)', url:'https://www.hkma.gov.hk'},
+    {name:'Interac e-Transfer (Canada)', url:'https://www.interac.ca'},
+    {name:'Zelle', url:'https://www.zellepay.com'},
+    {name:'Venmo', url:'https://venmo.com'},
+    {name:'Cash App', url:'https://cash.app'},
+    {name:'Revolut Bank', url:'https://www.revolut.com'},
+    {name:'Wise Transfer', url:'https://wise.com'},
+    {name:'OFX', url:'https://www.ofx.com'},
+    {name:'Instarem', url:'https://www.instarem.com'},
+    {name:'Remitly', url:'https://www.remitly.com'},
+    {name:'Western Union', url:'https://www.westernunion.com'},
+    {name:'MoneyGram', url:'https://www.moneygram.com'}
   ],
-  cards:[
-    'Visa','Mastercard','American Express','UnionPay','JCB','Discover','Diners Club','Mir','Maestro','Visa Debit','Visa Credit','Mastercard Debit','Mastercard Credit','Apple Pay','Google Pay','Samsung Pay','Garmin Pay','Fitbit Pay'
+  cards: [
+    {name:'Visa', url:'https://usa.visa.com'},
+    {name:'Mastercard', url:'https://www.mastercard.com'},
+    {name:'American Express', url:'https://www.americanexpress.com'},
+    {name:'UnionPay', url:'https://www.unionpayintl.com'},
+    {name:'JCB', url:'https://www.global.jcb'},
+    {name:'Discover', url:'https://www.discover.com'},
+    {name:'Diners Club', url:'https://www.dinersclub.com'},
+    {name:'Mir', url:'https://mironline.ru'},
+    {name:'Maestro', url:'https://www.mastercard.com'},
+    {name:'Visa Debit', url:'https://usa.visa.com'},
+    {name:'Visa Credit', url:'https://usa.visa.com'},
+    {name:'Mastercard Debit', url:'https://www.mastercard.com'},
+    {name:'Mastercard Credit', url:'https://www.mastercard.com'},
+    {name:'Apple Pay', url:'https://www.apple.com/apple-pay/'},
+    {name:'Google Pay', url:'https://pay.google.com'},
+    {name:'Samsung Pay', url:'https://www.samsung.com/us/samsung-pay/'},
+    {name:'Garmin Pay', url:'https://www.garmin.com/en-US/garmin-pay/'},
+    {name:'Fitbit Pay', url:'https://www.fitbit.com'}
   ],
-  crypto:[
-    'MoonPay','Transak','Ramp Network','Banxa','Mercuryo','Wyre','Simplex','Guardarian','Alchemy Pay','Onramper','Jupiter','Uniswap','Raydium','Orca','Meteora','1inch','PancakeSwap','Curve','Balancer','SushiSwap'
+  crypto: [
+    {name:'MoonPay', url:'https://www.moonpay.com'},
+    {name:'Transak', url:'https://transak.com'},
+    {name:'Ramp Network', url:'https://ramp.network'},
+    {name:'Banxa', url:'https://banxa.com'},
+    {name:'Mercuryo', url:'https://mercuryo.io'},
+    {name:'Wyre', url:'https://www.sendwyre.com'},
+    {name:'Simplex', url:'https://www.simplex.com'},
+    {name:'Guardarian', url:'https://guardarian.com'},
+    {name:'Alchemy Pay', url:'https://alchemypay.org'},
+    {name:'Onramper', url:'https://onramper.com'},
+    {name:'Jupiter', url:'https://jup.ag'},
+    {name:'Uniswap', url:'https://app.uniswap.org'},
+    {name:'Raydium', url:'https://raydium.io'},
+    {name:'Orca', url:'https://orca.so'},
+    {name:'Meteora', url:'https://meteora.ag'},
+    {name:'1inch', url:'https://1inch.io'},
+    {name:'PancakeSwap', url:'https://pancakeswap.finance'},
+    {name:'Curve', url:'https://curve.fi'},
+    {name:'Balancer', url:'https://balancer.fi'},
+    {name:'SushiSwap', url:'https://www.sushi.com'}
   ],
-  p2p:[
-    'Binance P2P','Bybit P2P','OKX P2P','Bitget P2P','Kucoin P2P','Huobi P2P','Paxful','LocalBitcoins'
+  p2p: [
+    {name:'Binance P2P', url:'https://p2p.binance.com'},
+    {name:'Bybit P2P', url:'https://www.bybit.com/en/p2p/'},
+    {name:'OKX P2P', url:'https://www.okx.com/p2p-markets'},
+    {name:'Bitget P2P', url:'https://www.bitget.com/p2p'},
+    {name:'KuCoin P2P', url:'https://www.kucoin.com/p2p'},
+    {name:'Huobi P2P', url:'https://www.htx.com/p2p'},
+    {name:'Paxful', url:'https://paxful.com'},
+    {name:'LocalBitcoins', url:'https://localbitcoins.com'}
   ],
-  exchanges:[
-    'Binance','Coinbase','Kraken','OKX','Bybit','Bitget','KuCoin','Gate.io','HTX','MEXC','Crypto.com','Bitstamp','Gemini','Robinhood Crypto'
+  exchanges: [
+    {name:'Binance', url:'https://www.binance.com'},
+    {name:'Coinbase', url:'https://www.coinbase.com'},
+    {name:'Kraken', url:'https://www.kraken.com'},
+    {name:'OKX', url:'https://www.okx.com'},
+    {name:'Bybit', url:'https://www.bybit.com'},
+    {name:'Bitget', url:'https://www.bitget.com'},
+    {name:'KuCoin', url:'https://www.kucoin.com'},
+    {name:'Gate.io', url:'https://www.gate.io'},
+    {name:'HTX', url:'https://www.htx.com'},
+    {name:'MEXC', url:'https://www.mexc.com'},
+    {name:'Crypto.com', url:'https://crypto.com'},
+    {name:'Bitstamp', url:'https://www.bitstamp.net'},
+    {name:'Gemini', url:'https://www.gemini.com'},
+    {name:'Robinhood Crypto', url:'https://robinhood.com/crypto'}
   ],
-  wallets:[
-    'Phantom','MetaMask','Trust Wallet','Backpack','Solflare','Coinbase Wallet','Exodus','Atomic Wallet','Ledger','Trezor'
+  wallets: [
+    {name:'Phantom', url:'https://phantom.app'},
+    {name:'MetaMask', url:'https://metamask.io'},
+    {name:'Trust Wallet', url:'https://trustwallet.com'},
+    {name:'Backpack', url:'https://backpack.app'},
+    {name:'Solflare', url:'https://solflare.com'},
+    {name:'Coinbase Wallet', url:'https://www.coinbase.com/wallet'},
+    {name:'Exodus', url:'https://www.exodus.com'},
+    {name:'Atomic Wallet', url:'https://atomicwallet.io'},
+    {name:'Ledger', url:'https://www.ledger.com'},
+    {name:'Trezor', url:'https://trezor.io'}
   ],
-  payments:[
-    'PayPal','Wise','Revolut','Skrill','Neteller','Payoneer','Stripe','Adyen','Checkout.com','Mollie','Square','Klarna','Affirm','Afterpay','Zip'
+  payments: [
+    {name:'PayPal', url:'https://www.paypal.com'},
+    {name:'Wise', url:'https://wise.com'},
+    {name:'Revolut', url:'https://www.revolut.com'},
+    {name:'Skrill', url:'https://www.skrill.com'},
+    {name:'Neteller', url:'https://www.neteller.com'},
+    {name:'Payoneer', url:'https://www.payoneer.com'},
+    {name:'Stripe', url:'https://stripe.com'},
+    {name:'Adyen', url:'https://www.adyen.com'},
+    {name:'Checkout.com', url:'https://www.checkout.com'},
+    {name:'Mollie', url:'https://www.mollie.com'},
+    {name:'Square', url:'https://squareup.com'},
+    {name:'Klarna', url:'https://www.klarna.com'},
+    {name:'Affirm', url:'https://www.affirm.com'},
+    {name:'Afterpay', url:'https://www.afterpay.com'},
+    {name:'Zip', url:'https://zip.co'}
   ],
-  islamic:[
-    'Islamic Bank Transfer','Sukuk Platform','Wahed Invest','Islamicly','Zoya','SPREAD','Halal Crypto Gateway','Murabaha Purchase Order','Ijara Wallet'
+  islamic: [
+    {name:'Islamic Bank Transfer', url:'https://www.aaoifi.com'},
+    {name:'Sukuk Platform', url:'https://www.ifsb.org'},
+    {name:'Wahed Invest', url:'https://wahedinvest.com'},
+    {name:'Islamicly', url:'https://islamicly.com'},
+    {name:'Zoya', url:'https://zoya.finance'},
+    {name:'SPREAD', url:'https://spread.co.id'},
+    {name:'Halal Crypto Gateway', url:'https://www.islamicly.com'},
+    {name:'Murabaha Purchase Order', url:'https://www.aaoifi.com'},
+    {name:'Ijara Wallet', url:'https://www.aaoifi.com'}
   ],
-  regional:[
-    'PIX','UPI','PayNow','FPS','SEPA','Faster Payments','Interac','Zelle','Boleto','OXXO','GCash','GoPay','Kakao Pay','Alipay','WeChat Pay','LinePay','PromptPay','QRIS'
+  regional: [
+    {name:'PIX', url:'https://www.bcb.gov.br'},
+    {name:'UPI', url:'https://www.npci.org.in'},
+    {name:'PayNow', url:'https://www.abs.org.sg'},
+    {name:'FPS', url:'https://www.hkma.gov.hk'},
+    {name:'SEPA', url:'https://www.epc-cep.eu'},
+    {name:'Faster Payments', url:'https://www.wearepay.uk'},
+    {name:'Interac', url:'https://www.interac.ca'},
+    {name:'Zelle', url:'https://www.zellepay.com'},
+    {name:'Boleto', url:'https://www.bcb.gov.br'},
+    {name:'OXXO', url:'https://www.oxxo.com'},
+    {name:'GCash', url:'https://www.gcash.com'},
+    {name:'GoPay', url:'https://www.gojek.com/gopay/'},
+    {name:'Kakao Pay', url:'https://www.kakaopay.com'},
+    {name:'Alipay', url:'https://www.alipay.com'},
+    {name:'WeChat Pay', url:'https://pay.weixin.qq.com'},
+    {name:'LinePay', url:'https://linepay.line.me'},
+    {name:'PromptPay', url:'https://www.bot.or.th'},
+    {name:'QRIS', url:'https://www.bi.go.id'}
   ]
 };
