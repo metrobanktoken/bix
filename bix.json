@@ -5,9 +5,9 @@
   "image": "https://raw.githubusercontent.com/<USER>/bixbite-legacy/main/bix_logo_512.png",
   "external_url": "https://github.com/<USER>/bixbite-legacy",
   "attributes": [
-    { "trait_type": "Gemstone", "value": "Red Beryl (Bixbite)" },
-    { "trait_type": "Origin", "value": "Wah Wah Mountains, Utah, USA" },
-    { "trait_type": "Mining Status", "value": "Discontinued" },
-    { "trait_type": "Supply", "value": "Fixed" }
+    {"trait_type":"Gemstone","value":"Red Beryl (Bixbite)"},
+    {"trait_type":"Origin","value":"Wah Wah Mountains, Utah, USA"},
+    {"trait_type":"Mining Status","value":"Discontinued"},
+    {"trait_type":"Supply","value":"Fixed"}
   ]
 }
