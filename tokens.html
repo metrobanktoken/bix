@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokens — Depleted Gems RWA</title>
+<link rel="icon" href="favicon_64.png">
+<meta property="og:image" content="tokens_og_1200x630.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">💎 DEPLETED <span>GEMS RWA</span></div>
+  <nav class="dgr-nav">
+    <a href="index.html">Terminal</a><a href="tokens.html" class="active">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a>
+  </nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<div class="dgr-main">
+  <section class="section">
+    <h2>All Ecosystem Tokens</h2>
+    <p class="lead">Six fixed-supply RWA tokens, each backed by a certified gemstone from a depleted or discontinued mine.</p>
+    <div class="grid-2" id="tokens-list"></div>
+  </section>
+</div>
+
+<footer>
+  Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a>
+</footer>
+
+<script src="theme.js"></script>
+<script src="counters.js"></script>
+<script src="ticker.js"></script>
+<script src="data-tokens.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('tokens-list');
+  if(!c||!window.DGR_TOKENS) return;
+  c.innerHTML=window.DGR_TOKENS.map(t=>`
+    <div class="card">
+      <div class="label">${t.ticker}</div>
+      <div class="value">${t.name}</div>
+      <div class="sub">${t.gem}</div>
+      <div class="sub">Origin: ${t.origin}</div>
+      <div class="sub">Status: ${t.status}</div>
+      <div class="sub">Supply: ${t.supply} · Decimals: ${t.decimals}</div>
+      ${t.pools?`<div style="margin-top:10px">${t.pools.map(p=>`<a class="btn" style="margin:4px;display:inline-block" href="${p.url}" target="_blank">${p.name}</a>`).join('')}</div>`:''}
+    </div>`).join('');
+})();
+</script>
+</body>
+</html>
