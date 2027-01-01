@@ -12,28 +12,40 @@
   <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html" class="active">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
+
+<div class="contract-bar">
+  <b>$BIX Mint:</b> <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
+  <a class="btn" href="buy.html">Buy $BIX first →</a>
+</div>
+
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
+<header class="hero hero-bg" style="background-image:url('gems_bg_1920x1080.png')">
+  <h1>RARE <span>GEMS</span></h1>
+  <p class="tag">Certified rare gemstones, graders, secure storage, logistics and auctions.</p>
+</header>
+
 <div class="dgr-main">
+  <img src="gems_banner_1920x1080.png" alt="Gems banner" class="page-banner">
   <section class="section">
-    <h2>Gemstones & Companies Marketplace</h2>
-    <p class="lead">Certified rare gemstones, graders, secure storage, logistics and auctions.</p>
-    <h3>Companies</h3>
+    <h2>Companies</h2>
     <div class="grid" id="companies"></div>
   </section>
   <section class="section">
-    <h3>Rare Stones</h3>
+    <h2>Rare Stones</h2>
     <div class="grid" id="stones"></div>
   </section>
 </div>
 
-<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
-<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-gems.js"></script>
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="ticker-bottom.js"></script><script src="data-gems.js"></script>
 <script>
 (function(){
   const d=window.DGR_GEMS;if(!d)return;
-  document.getElementById('companies').innerHTML=d.companies.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
-  document.getElementById('stones').innerHTML=d.stones.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.origin} · ${e.status}</div></div>`).join('');
+  document.getElementById('companies').innerHTML=d.companies.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('stones').innerHTML=d.stones.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.origin} · ${e.status}</div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
 })();
 </script>
 </body>
