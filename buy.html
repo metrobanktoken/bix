@@ -12,24 +12,45 @@
   <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html" class="active">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
+
+<div class="contract-bar">
+  <b>$BIX Mint (Solana):</b> <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
+  <a class="btn btn-solid" href="https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe" target="_blank">Buy on DEX →</a>
+</div>
+
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
+<header class="hero hero-bg" style="background-image:url('buy_bg_1920x1080.png')">
+  <h1>BUY <span>$BIX</span></h1>
+  <p class="tag">Step 1: Buy $BIX. Step 2: Pay. Step 3: Settle.</p>
+</header>
+
 <div class="dgr-main">
+  <img src="buy_banner_1920x1080.png" alt="Buy banner" class="page-banner">
   <section class="section">
-    <h2>200+ Ways to Buy $BIX</h2>
-    <p class="lead">Bank transfers, cards, crypto gateways, P2P, exchanges, wallets, payment systems, Islamic finance, regional rails.</p>
+    <h2>Step-by-step</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Step 1</div><div class="value">Buy $BIX</div><div class="desc">Use any method below to acquire $BIX (Solana SPL).</div></div>
+      <div class="card"><div class="label">Step 2</div><div class="value">Pay</div><div class="desc">Choose payment rail: SWIFT, SEPA, Visa, Mastercard, crypto, P2P.</div></div>
+      <div class="card"><div class="label">Step 3</div><div class="value">Settle</div><div class="desc">Settlement via chosen service; funds credited in $BIX.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>200+ Methods</h2>
     <div id="buy-groups"></div>
   </section>
 </div>
 
-<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
-<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-buy.js"></script>
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="ticker-bottom.js"></script><script src="data-buy.js"></script>
 <script>
 (function(){
   const d=window.DGR_BUY;if(!d)return;
   const titles={bank:'Bank Transfers',cards:'Cards',crypto:'Crypto Gateways & DEX',p2p:'P2P',exchanges:'Exchanges',wallets:'Wallets',payments:'Payment Systems',islamic:'Islamic Finance',regional:'Regional Rails'};
   const host=document.getElementById('buy-groups');
-  host.innerHTML=Object.keys(d).map(k=>`<h3 style="margin-top:22px">${titles[k]||k} (${d[k].length})</h3><div class="grid">${d[k].map(x=>`<div class="card"><div class="value" style="font-size:16px">${x}</div></div>`).join('')}</div>`).join('');
+  host.innerHTML=Object.keys(d).map(k=>`<h3 style="margin-top:22px">${titles[k]||k} (${d[k].length})</h3><div class="grid">${d[k].map(x=>`<div class="card"><div class="value" style="font-size:16px">${x}</div><div class="desc">1) Buy $BIX → 2) Pay via ${x} → 3) Settle.</div><div class="actions"><a class="btn btn-solid" href="https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe" target="_blank">Buy $BIX first →</a></div></div>`).join('')}</div>`).join('');
 })();
 </script>
 </body>
