@@ -12,25 +12,38 @@
   <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html" class="active">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
+
+<div class="contract-bar">
+  <b>$BIX Mint:</b> <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
+  <a class="btn" href="buy.html">Buy $BIX first →</a>
+</div>
+
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
+<header class="hero hero-bg" style="background-image:url('invest_bg_1920x1080.png')">
+  <h1>ISLAMIC <span>FINANCE</span></h1>
+  <p class="tag">Islamic finance, fintech and investments.</p>
+</header>
+
 <div class="dgr-main">
+  <img src="invest_banner_1920x1080.png" alt="Invest banner" class="page-banner">
   <section class="section">
-    <h2>Islamic Finance, Fintech & Investments</h2>
-    <h3>Islamic Finance</h3><div class="grid" id="islamic"></div>
-    <h3 style="margin-top:24px">Fintech</h3><div class="grid" id="fintech"></div>
-    <h3 style="margin-top:24px">Instruments</h3><div class="grid" id="instruments"></div>
+    <h2>Islamic Finance</h2><div class="grid" id="islamic"></div>
+    <h2 style="margin-top:24px">Fintech</h2><div class="grid" id="fintech"></div>
+    <h2 style="margin-top:24px">Instruments</h2><div class="grid" id="instruments"></div>
   </section>
 </div>
 
-<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
-<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-invest.js"></script>
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="ticker-bottom.js"></script><script src="data-invest.js"></script>
 <script>
 (function(){
   const d=window.DGR_INVEST;if(!d)return;
-  document.getElementById('islamic').innerHTML=d.islamic.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
-  document.getElementById('fintech').innerHTML=d.fintech.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
-  document.getElementById('instruments').innerHTML=d.instruments.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.desc}</div></div>`).join('');
+  document.getElementById('islamic').innerHTML=d.islamic.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('fintech').innerHTML=d.fintech.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
+  document.getElementById('instruments').innerHTML=d.instruments.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="desc">${e.desc}</div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
 })();
 </script>
 </body>
