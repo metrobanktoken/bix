@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbon Credits Marketplace — Depleted Gems RWA</title>
+<link rel="icon" href="favicon_64.png"><meta property="og:image" content="carbon_og_1200x630.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">🌍 <span>CARBON CREDITS</span></div>
+  <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html" class="active">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<div class="dgr-main">
+  <section class="section">
+    <h2>Carbon Credits & Carbon Units Marketplace</h2>
+    <p class="lead">Voluntary, compliance and removal credits. Registries and exchanges.</p>
+    <div class="grid" id="credits"></div>
+  </section>
+  <section class="section">
+    <h3>Registries & Verifiers</h3>
+    <div class="grid" id="registries"></div>
+  </section>
+</div>
+
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-carbon.js"></script>
+<script>
+(function(){
+  const d=window.DGR_CARBON;if(!d)return;
+  document.getElementById('credits').innerHTML=d.credits.map(e=>`<div class="card"><div class="label">${e.type}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+  document.getElementById('registries').innerHTML=d.registries.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+})();
+</script>
+</body>
+</html>
