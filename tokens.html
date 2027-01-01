@@ -32,18 +32,16 @@
 
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
-<header class="hero hero-bg" style="background-image:url('tokens_bg_1920x1080.png')">
+<header class="hero hero-bg" id="hero-tokens">
   <h1>ALL <span>TOKENS</span></h1>
   <p class="tag">Six fixed-supply RWA tokens backed by certified gemstones.</p>
 </header>
 
 <div class="dgr-main">
-  <img src="tokens_banner_1920x1080.png" alt="Tokens banner" class="page-banner">
-  <section class="section">
-    <div class="media-block">
-      <img src="tokens_icon_256.png" alt="Tokens icon" style="width:96px;height:96px;border-radius:14px">
-      <img src="tokens_og_1200x630.png" alt="Tokens OG" class="og-preview">
-    </div>
+  <img id="tokens-banner" alt="Tokens banner" class="page-banner">
+  <section class="section media-block">
+    <img id="tokens-icon" alt="Tokens icon" style="width:96px;height:96px;border-radius:14px">
+    <img id="tokens-og" alt="Tokens OG" class="og-preview">
   </section>
 
   <section class="section">
@@ -67,18 +65,54 @@
 <script>
 (function(){
   const c=document.getElementById('tokens-list');
-  if(!c||!window.DGR_TOKENS) return;
-  c.innerHTML=window.DGR_TOKENS.map(t=>`
-    <div class="card">
-      <div class="label">${t.ticker}</div>
-      <div class="value">${t.name}</div>
-      <div class="sub">${t.gem}</div>
-      <div class="sub">Origin: ${t.origin}</div>
-      <div class="sub">Status: ${t.status}</div>
-      <div class="sub">Supply: ${t.supply} · Decimals: ${t.decimals}</div>
-      ${t.pools?`<div class="actions">${t.pools.map(p=>`<a class="btn" href="${p.url}" target="_blank">${p.name}</a>`).join('')}</div>`:''}
-      <div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div>
-    </div>`).join('');
+  if(c&&window.DGR_TOKENS){
+    c.innerHTML=window.DGR_TOKENS.map(t=>`
+      <div class="card">
+        <div class="label">${t.ticker}</div>
+        <div class="value">${t.name}</div>
+        <div class="sub">${t.gem}</div>
+        <div class="sub">Origin: ${t.origin}</div>
+        <div class="sub">Status: ${t.status}</div>
+        <div class="sub">Supply: ${t.supply} · Decimals: ${t.decimals}</div>
+        ${t.pools?`<div class="actions">${t.pools.map(p=>`<a class="btn" href="${p.url}" target="_blank">${p.name}</a>`).join('')}</div>`:''}
+        <div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div>
+      </div>`).join('');
+  }
+
+  // Fallback для медиа: проверяем варианты имён
+  function trySet(id, candidates, isBg){
+    const el=document.getElementById(id);
+    if(!el) return;
+    let i=0;
+    function next(){
+      if(i>=candidates.length) return;
+      const url=candidates[i++];
+      const probe=new Image();
+      probe.onload=()=>{
+        if(isBg) el.style.backgroundImage=`url('${url}')`;
+        else el.src=url;
+      };
+      probe.onerror=next;
+      probe.src=url;
+    }
+    next();
+  }
+
+  trySet('hero-tokens', [
+    'tokens_bg_1920x1080.png','tokens_bg.png','tokens_1920x1080.png','tokens_hero_1920x1080.png','tokens_banner_1920x1080.png'
+  ], true);
+
+  trySet('tokens-banner', [
+    'tokens_banner_1920x1080.png','tokens_banner.png','tokens_1920x1080.png','tokens_bg_1920x1080.png'
+  ]);
+
+  trySet('tokens-icon', [
+    'tokens_icon_256.png','tokens_icon.png','tokens_icon_512.png','tokens_logo_512.png','tokens_logo.png'
+  ]);
+
+  trySet('tokens-og', [
+    'tokens_og_1200x630.png','tokens_og.png','tokens_cover_1200x630.png','tokens_card_1080x1080.png'
+  ]);
 })();
 </script>
 </body>
