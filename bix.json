@@ -1,0 +1,13 @@
+{
+  "name": "Bixbite Legacy",
+  "symbol": "BIX",
+  "description": "Fixed-supply RWA token backed by certified red beryl (bixbite) from the closed Wah Wah Mountains mine in Utah, USA. Audited gemstone reserve held in secure storage, no further minting possible. Part of Depleted Gems RWA ecosystem. Cross-chain: Ethereum, BSC, Solana.",
+  "image": "https://raw.githubusercontent.com/<USER>/bixbite-legacy/main/bix_logo_512.png",
+  "external_url": "https://github.com/<USER>/bixbite-legacy",
+  "attributes": [
+    { "trait_type": "Gemstone", "value": "Red Beryl (Bixbite)" },
+    { "trait_type": "Origin", "value": "Wah Wah Mountains, Utah, USA" },
+    { "trait_type": "Mining Status", "value": "Discontinued" },
+    { "trait_type": "Supply", "value": "Fixed" }
+  ]
+}
