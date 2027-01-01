@@ -1,165 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$BIX — Bixbite Legacy | Depleted Gems RWA</title>
-<link rel="icon" href="bix_favicon_64.png">
-<meta property="og:title" content="$BIX — Bixbite Legacy">
-<meta property="og:description" content="Fixed-supply RWA token backed by certified red beryl from a closed Utah mine.">
-<meta property="og:image" content="bix_og_1200x630.png">
-<style>
-  :root{
-    --bg:#0B0B0F; --panel:#12121A; --gold:#D4AF37; --red:#C2183A;
-    --text:#F5F5F7; --muted:#8A8A93; --line:rgba(212,175,55,.25);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-  a{color:var(--gold);text-decoration:none}
-
-  .ticker-wrap{overflow:hidden;background:linear-gradient(90deg,#1A0A0F,#2A0E16,#1A0A0F);border-bottom:1px solid var(--line)}
-  .ticker{display:inline-block;white-space:nowrap;padding:10px 0;animation:ticker 28s linear infinite;font-size:14px;letter-spacing:.5px;color:var(--gold)}
-  .ticker span{margin:0 28px}
-  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-  .hero{position:relative;padding:72px 20px 48px;background:
-    radial-gradient(ellipse at 70% 30%, rgba(194,24,58,.25), transparent 55%),
-    radial-gradient(ellipse at 20% 80%, rgba(212,175,55,.10), transparent 60%),
-    var(--bg);
-    border-bottom:1px solid var(--line);text-align:center}
-  .hero h1{font-size:clamp(32px,6vw,64px);font-weight:800;letter-spacing:-1px}
-  .hero h1 span{color:var(--gold)}
-  .hero p.tag{color:var(--muted);margin-top:12px;font-size:clamp(14px,2vw,18px)}
-  .badge{display:inline-block;margin-top:18px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--gold);letter-spacing:1px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:36px auto;padding:0 20px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.25s}
-  .card:hover{transform:translateY(-4px);border-color:var(--gold)}
-  .card .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .card .value{font-size:26px;font-weight:700;margin-top:8px;color:var(--gold)}
-  .card .sub{font-size:12px;color:var(--muted);margin-top:4px}
-
-  .counter{max-width:1100px;margin:20px auto 60px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
-  .counter .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-  .counter .num{font-size:28px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
-  .counter .cap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
-
-  .links{max-width:1100px;margin:0 auto 60px;padding:0 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .links a{padding:10px 18px;border:1px solid var(--line);border-radius:10px;font-size:14px;transition:.2s}
-  .links a:hover{background:var(--gold);color:#0B0B0F;border-color:var(--gold)}
-
-  #confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
-  .fire-btn{position:fixed;bottom:24px;right:24px;z-index:1000;background:var(--red);color:#fff;border:none;border-radius:50%;width:56px;height:56px;font-size:22px;cursor:pointer;box-shadow:0 0 24px rgba(194,24,58,.6);transition:.2s}
-  .fire-btn:hover{transform:scale(1.1)}
-
-  footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-</style>
+<title>Depleted Gems RWA — Terminal</title>
+<link rel="icon" href="favicon_64.png">
+<meta property="og:title" content="Depleted Gems RWA — Terminal">
+<meta property="og:description" content="RWA token ecosystem for depleted gemstones, green energy, carbon credits, AI and Islamic finance.">
+<meta property="og:image" content="index_og_1200x630.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="ticker-wrap">
-  <div class="ticker">
-    <span>💎 $BIX — Bixbite Legacy</span>
-    <span>Fixed Supply · 10T</span>
-    <span>RWA · Certified Red Beryl · Utah, USA</span>
-    <span>Ethereum ↔ BSC ↔ Solana</span>
-    <span>Depleted Gems RWA Ecosystem</span>
-    <span>💎 $BIX — Bixbite Legacy</span>
-    <span>Fixed Supply · 10T</span>
-    <span>RWA · Certified Red Beryl · Utah, USA</span>
-    <span>Ethereum ↔ BSC ↔ Solana</span>
-    <span>Depleted Gems RWA Ecosystem</span>
+<header class="dgr-header">
+  <div class="dgr-logo">💎 DEPLETED <span>GEMS RWA</span></div>
+  <nav class="dgr-nav">
+    <a href="index.html" class="active">Terminal</a>
+    <a href="tokens.html">Tokens</a>
+    <a href="energy.html">Energy</a>
+    <a href="carbon.html">Carbon</a>
+    <a href="gems.html">Gems</a>
+    <a href="ai.html">AI</a>
+    <a href="invest.html">Invest</a>
+    <a href="buy.html">Buy</a>
+    <a href="whitepaper.html">Whitepaper</a>
+  </nav>
+  <div class="dgr-actions">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
   </div>
-</div>
-
-<header class="hero">
-  <h1>BIXBITE <span>LEGACY</span></h1>
-  <p class="tag">$BIX — Fixed-supply RWA token backed by certified red beryl from a closed Utah mine.</p>
-  <div class="badge">DEPLETED GEMS RWA · SOLANA</div>
 </header>
 
-<section class="grid">
-  <div class="card"><div class="label">Token</div><div class="value">$BIX</div><div class="sub">Bixbite Legacy</div></div>
-  <div class="card"><div class="label">Network</div><div class="value">Solana</div><div class="sub">SPL · soon ETH & BSC</div></div>
-  <div class="card"><div class="label">Supply</div><div class="value">10T</div><div class="sub">Fixed · no minting</div></div>
-  <div class="card"><div class="label">Backing</div><div class="value">RWA</div><div class="sub">Certified red beryl</div></div>
-</section>
+<div class="ticker-wrap"><div class="ticker"></div></div>
 
-<section class="counter" id="live-counter">
-  <div class="box"><div class="num" id="c-days">0</div><div class="cap">Days Since Launch</div></div>
-  <div class="box"><div class="num" id="c-pools">2</div><div class="cap">Active Pools</div></div>
-  <div class="box"><div class="num" id="c-chains">3</div><div class="cap">Target Chains</div></div>
-  <div class="box"><div class="num" id="c-supply">10T</div><div class="cap">Fixed Supply</div></div>
-</section>
+<header class="hero">
+  <h1>DEPLETED <span>GEMS RWA</span></h1>
+  <p class="tag">Fixed-supply RWA tokens backed by certified gemstones from depleted and discontinued mines.</p>
+  <div class="badge">ETHEREUM ↔ BSC ↔ SOLANA</div>
+</header>
 
-<section class="links">
-  <a href="https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe" target="_blank">GeckoTerminal · BIX/USDT</a>
-  <a href="https://www.geckoterminal.com/solana/pools/2DmDezskSQQyjwEW9LW34ZcKiWKwgrc1RpcEMsB2zq5t" target="_blank">GeckoTerminal · BIX/USDC</a>
-  <a href="https://app.uniswap.org/explore/tokens/solana/BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb" target="_blank">Uniswap</a>
-  <a href="https://opensea.io/token/solana/BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb" target="_blank">OpenSea</a>
-</section>
+<div class="dgr-main">
+  <section class="section">
+    <div id="crystal-holder"></div>
+  </section>
+
+  <section class="section">
+    <h2>Ecosystem Dashboard</h2>
+    <div class="grid" id="token-grid"></div>
+  </section>
+
+  <section class="section">
+    <h2>Ecosystem Modules</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Green Energy</div><div class="value">Marketplace</div><div class="sub"><a href="energy.html">Open →</a></div></div>
+      <div class="card"><div class="label">Carbon Credits</div><div class="value">Registry</div><div class="sub"><a href="carbon.html">Open →</a></div></div>
+      <div class="card"><div class="label">Gemstones</div><div class="value">Marketplace</div><div class="sub"><a href="gems.html">Open →</a></div></div>
+      <div class="card"><div class="label">AI</div><div class="value">Marketplace</div><div class="sub"><a href="ai.html">Open →</a></div></div>
+      <div class="card"><div class="label">Islamic Finance</div><div class="value">Investments</div><div class="sub"><a href="invest.html">Open →</a></div></div>
+      <div class="card"><div class="label">Buy Token</div><div class="value">200+ Ways</div><div class="sub"><a href="buy.html">Open →</a></div></div>
+    </div>
+  </section>
+</div>
 
 <canvas id="confetti"></canvas>
-<button class="fire-btn" id="fireBtn" title="Celebrate">🎉</button>
+<button class="fire-btn" id="fireBtn">🎉</button>
 
 <footer>
-  $BIX — Depleted Gems RWA. Not financial advice. DYOR.
+  Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+  Not financial advice. DYOR.
 </footer>
 
+<script src="theme.js"></script>
+<script src="counters.js"></script>
+<script src="confetti.js"></script>
+<script src="ticker.js"></script>
+<script src="data-tokens.js"></script>
 <script>
 (function(){
-  const start = new Date('2025-12-01T00:00:00Z');
-  const cDays = document.getElementById('c-days');
-  function update(){
-    const diff = Math.floor((Date.now() - start.getTime())/86400000);
-    cDays.textContent = diff < 0 ? 0 : diff;
-  }
-  update();
-  setInterval(update, 60000);
-})();
-
-(function(){
-  const canvas = document.getElementById('confetti');
-  const ctx = canvas.getContext('2d');
-  let W, H, parts = [];
-  function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-  resize(); addEventListener('resize', resize);
-
-  function burst(x, y){
-    for(let i=0;i<80;i++){
-      parts.push({
-        x, y,
-        vx: (Math.random()-0.5)*8,
-        vy: (Math.random()-0.8)*10,
-        g: 0.25 + Math.random()*0.2,
-        size: 3 + Math.random()*4,
-        color: ['#D4AF37','#C2183A','#F5F5F7','#8A8A93'][Math.floor(Math.random()*4)],
-        life: 90 + Math.random()*40
-      });
-    }
-  }
-
-  function loop(){
-    ctx.clearRect(0,0,W,H);
-    parts.forEach(p=>{
-      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life--;
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.max(p.life/120, 0);
-      ctx.fillRect(p.x, p.y, p.size, p.size);
-    });
-    parts = parts.filter(p=>p.life>0 && p.y < H+20);
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
-  }
-  loop();
-
-  document.getElementById('fireBtn').addEventListener('click', e=>{
-    burst(W/2, H*0.4);
-    setTimeout(()=>burst(W*0.3, H*0.5), 120);
-    setTimeout(()=>burst(W*0.7, H*0.5), 240);
-  });
-
-  setTimeout(()=>burst(W/2, H*0.35), 600);
+  const g=document.getElementById('token-grid');
+  if(!g||!window.DGR_TOKENS) return;
+  g.innerHTML=window.DGR_TOKENS.map(t=>`
+    <div class="card">
+      <div class="label">${t.ticker}</div>
+      <div class="value">${t.name}</div>
+      <div class="sub">${t.gem} · ${t.origin}</div>
+      <div class="sub">${t.status} · Supply ${t.supply}</div>
+    </div>`).join('');
 })();
 </script>
 </body>
