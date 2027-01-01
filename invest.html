@@ -7,20 +7,13 @@
 <link rel="icon" href="favicon_64.png">
 <meta property="og:image" content="invest_og_1200x630.png">
 <link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
 </head>
 <body>
 <header class="dgr-header">
   <div class="dgr-logo">☪ <span>ISLAMIC INVEST</span></div>
   <nav class="dgr-nav">
-    <a href="index.html">Terminal</a>
-    <a href="tokens.html">Tokens</a>
-    <a href="energy.html">Energy</a>
-    <a href="carbon.html">Carbon</a>
-    <a href="gems.html">Gems</a>
-    <a href="ai.html">AI</a>
-    <a href="invest.html" class="active">Invest</a>
-    <a href="buy.html">Buy</a>
-    <a href="whitepaper.html">Whitepaper</a>
+    <a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html" class="active">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a>
   </nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
@@ -43,7 +36,6 @@
     <img id="invest-icon" alt="Invest icon" style="width:96px;height:96px;border-radius:14px">
     <img id="invest-og" alt="Invest OG" class="og-preview">
   </section>
-
   <section class="section">
     <h2>Islamic Finance</h2><div class="grid" id="islamic"></div>
     <h2 style="margin-top:24px">Fintech</h2><div class="grid" id="fintech"></div>
@@ -52,10 +44,8 @@
 </div>
 
 <div id="dgr-bottom-ticker"></div>
-<footer>
-  Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
-  $BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
-</footer>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code></footer>
 
 <script src="theme.js"></script>
 <script src="counters.js"></script>
@@ -64,46 +54,27 @@
 <script src="data-invest.js"></script>
 <script>
 (function(){
-  const d=window.DGR_INVEST;
-  if(d){
-    document.getElementById('islamic').innerHTML=d.islamic.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
-    document.getElementById('fintech').innerHTML=d.fintech.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
-    document.getElementById('instruments').innerHTML=d.instruments.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="desc">${e.desc}</div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
-  }
-
+  const d=window.DGR_INVEST;if(!d)return;
+  document.getElementById('islamic').innerHTML=d.islamic.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('fintech').innerHTML=d.fintech.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
+  document.getElementById('instruments').innerHTML=d.instruments.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="desc">${e.desc}</div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
   function trySet(id, candidates, isBg){
-    const el=document.getElementById(id);
-    if(!el) return;
+    const el=document.getElementById(id); if(!el) return;
     let i=0;
     function next(){
       if(i>=candidates.length) return;
       const url=candidates[i++];
       const probe=new Image();
-      probe.onload=()=>{
-        if(isBg) el.style.backgroundImage=`url('${url}')`;
-        else el.src=url;
-      };
+      probe.onload=()=>{ if(isBg) el.style.backgroundImage=`url('${url}')`; else el.src=url; };
       probe.onerror=next;
       probe.src=url;
     }
     next();
   }
-
-  trySet('hero-invest', [
-    'invest_bg_1920x1080.png','invest_bg.png','invest_1920x1080.png','invest_hero_1920x1080.png','invest_banner_1920x1080.png'
-  ], true);
-
-  trySet('invest-banner', [
-    'invest_banner_1920x1080.png','invest_banner.png','invest_1920x1080.png','invest_bg_1920x1080.png'
-  ]);
-
-  trySet('invest-icon', [
-    'invest_icon_256.png','invest_icon.png','invest_icon_512.png','invest_logo_512.png','invest_logo.png'
-  ]);
-
-  trySet('invest-og', [
-    'invest_og_1200x630.png','invest_og.png','invest_cover_1200x630.png','invest_card_1080x1080.png'
-  ]);
+  trySet('hero-invest',['invest_bg_1920x1080.png','invest_bg.png','invest_1920x1080.png','invest_hero_1920x1080.png','invest_banner_1920x1080.png'],true);
+  trySet('invest-banner',['invest_banner_1920x1080.png','invest_banner.png','invest_1920x1080.png','invest_bg_1920x1080.png']);
+  trySet('invest-icon',['invest_icon_256.png','invest_icon.png','invest_icon_512.png','invest_logo_512.png','invest_logo.png']);
+  trySet('invest-og',['invest_og_1200x630.png','invest_og.png','invest_cover_1200x630.png','invest_card_1080x1080.png']);
 })();
 </script>
 </body>
