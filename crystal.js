@@ -1,4 +1,4 @@
-/* crystal.js — Three.js 3D crystal for index.html */
+/* crystal.js — Three.js 3D crystal, isolated inside #crystal-holder */
 (function () {
   const holder = document.getElementById('crystal-holder');
   if (!holder) return;
@@ -13,18 +13,21 @@
 
   loadThree(function () {
     const THREE = window.THREE;
-    const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(45, holder.clientWidth / holder.clientHeight, 0.1, 100);
-    camera.position.z = 5;
+    const w = holder.clientWidth || 460;
+    const h = holder.clientHeight || 380;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+    camera.position.set(0, 0, 5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(holder.clientWidth, holder.clientHeight);
+    renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.domElement.style.display = 'block';
     holder.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.5);
-    scene.add(ambient);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
     const key = new THREE.PointLight(0xD4AF37, 2.2);
     key.position.set(3, 4, 4);
@@ -67,9 +70,10 @@
     animate();
 
     window.addEventListener('resize', () => {
-      const w = holder.clientWidth, h = holder.clientHeight;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
+      const nw = holder.clientWidth || 460;
+      const nh = holder.clientHeight || 380;
+      renderer.setSize(nw, nh);
+      camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
     });
   });
