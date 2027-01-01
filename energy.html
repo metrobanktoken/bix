@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Energy Marketplace — Depleted Gems RWA</title>
+<link rel="icon" href="favicon_64.png"><meta property="og:image" content="energy_og_1200x630.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">🌿 <span>GREEN ENERGY</span></div>
+  <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html" class="active">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<div class="dgr-main">
+  <section class="section">
+    <h2>Green Energy Marketplace</h2>
+    <p class="lead">Equipment, technology descriptions and a global green energy bank.</p>
+    <h3>Equipment</h3>
+    <div class="grid" id="eq"></div>
+  </section>
+  <section class="section">
+    <h3>Global Green Energy Bank</h3>
+    <div class="grid" id="banks"></div>
+  </section>
+  <section class="section">
+    <h3>Technologies</h3>
+    <div class="grid" id="tech"></div>
+  </section>
+</div>
+
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-energy.js"></script>
+<script>
+(function(){
+  const d=window.DGR_ENERGY;if(!d)return;
+  document.getElementById('eq').innerHTML=d.equipment.map(e=>`<div class="card"><div class="label">${e.company}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+  document.getElementById('banks').innerHTML=d.banks.map(e=>`<div class="card"><div class="label">${e.country}</div><div class="value">${e.name}</div><div class="sub">${e.capacity}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+  document.getElementById('tech').innerHTML=d.technologies.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.desc}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
