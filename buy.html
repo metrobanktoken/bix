@@ -7,20 +7,13 @@
 <link rel="icon" href="favicon_64.png">
 <meta property="og:image" content="buy_og_1200x630.png">
 <link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
 </head>
 <body>
 <header class="dgr-header">
   <div class="dgr-logo">💳 <span>BUY $BIX</span></div>
   <nav class="dgr-nav">
-    <a href="index.html">Terminal</a>
-    <a href="tokens.html">Tokens</a>
-    <a href="energy.html">Energy</a>
-    <a href="carbon.html">Carbon</a>
-    <a href="gems.html">Gems</a>
-    <a href="ai.html">AI</a>
-    <a href="invest.html">Invest</a>
-    <a href="buy.html" class="active">Buy</a>
-    <a href="whitepaper.html">Whitepaper</a>
+    <a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html" class="active">Buy</a><a href="whitepaper.html">Whitepaper</a>
   </nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
@@ -39,7 +32,6 @@
 
 <div class="dgr-main">
   <img src="buy_banner_1920x1080.png" alt="Buy banner" class="page-banner">
-
   <section class="section">
     <h2>How it works</h2>
     <div class="grid">
@@ -48,7 +40,6 @@
       <div class="card"><div class="label">Step 3</div><div class="value">Settle</div><div class="desc">Settlement via the chosen company; funds credited to your wallet in $BIX.</div></div>
     </div>
   </section>
-
   <section class="section">
     <h2>200+ Methods</h2>
     <p class="lead">Each method links to its real company. Click "Buy $BIX first" to start the purchase, then pay via the selected rail.</p>
@@ -69,35 +60,20 @@
 <script src="data-buy.js"></script>
 <script>
 (function(){
-  const d=window.DGR_BUY;
-  if(!d) return;
-  const titles={
-    bank:'Bank Transfers',
-    cards:'Cards',
-    crypto:'Crypto Gateways & DEX',
-    p2p:'P2P',
-    exchanges:'Exchanges',
-    wallets:'Wallets',
-    payments:'Payment Systems',
-    islamic:'Islamic Finance',
-    regional:'Regional Rails'
-  };
+  const d=window.DGR_BUY;if(!d)return;
+  const titles={bank:'Bank Transfers',cards:'Cards',crypto:'Crypto Gateways & DEX',p2p:'P2P',exchanges:'Exchanges',wallets:'Wallets',payments:'Payment Systems',islamic:'Islamic Finance',regional:'Regional Rails'};
   const host=document.getElementById('buy-groups');
   host.innerHTML=Object.keys(d).map(k=>{
     const arr=d[k];
-    return `<h3 style="margin-top:22px">${titles[k]||k} (${arr.length})</h3>
-      <div class="grid">
-        ${arr.map(x=>`
-          <div class="card">
-            <div class="value" style="font-size:16px">${x.name}</div>
-            <div class="desc">1) Buy $BIX → 2) Pay via ${x.name} → 3) Settle.</div>
-            <div class="actions">
-              <a class="btn btn-solid" href="https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe" target="_blank">Buy $BIX first →</a>
-              <a class="btn" href="${x.url}" target="_blank">Pay via ${x.name} →</a>
-            </div>
-          </div>
-        `).join('')}
-      </div>`;
+    return `<h3 style="margin-top:22px">${titles[k]||k} (${arr.length})</h3><div class="grid">${arr.map(x=>`
+      <div class="card">
+        <div class="value" style="font-size:16px">${x.name}</div>
+        <div class="desc">1) Buy $BIX → 2) Pay via ${x.name} → 3) Settle.</div>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe" target="_blank">Buy $BIX first →</a>
+          <a class="btn" href="${x.url}" target="_blank">Pay via ${x.name} →</a>
+        </div>
+      </div>`).join('')}</div>`;
   }).join('');
 })();
 </script>
