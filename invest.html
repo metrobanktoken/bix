@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Finance & Investments — Depleted Gems RWA</title>
+<link rel="icon" href="favicon_64.png"><meta property="og:image" content="invest_og_1200x630.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">☪ <span>ISLAMIC INVEST</span></div>
+  <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html" class="active">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<div class="dgr-main">
+  <section class="section">
+    <h2>Islamic Finance, Fintech & Investments</h2>
+    <h3>Islamic Finance</h3><div class="grid" id="islamic"></div>
+    <h3 style="margin-top:24px">Fintech</h3><div class="grid" id="fintech"></div>
+    <h3 style="margin-top:24px">Instruments</h3><div class="grid" id="instruments"></div>
+  </section>
+</div>
+
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-invest.js"></script>
+<script>
+(function(){
+  const d=window.DGR_INVEST;if(!d)return;
+  document.getElementById('islamic').innerHTML=d.islamic.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+  document.getElementById('fintech').innerHTML=d.fintech.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
+  document.getElementById('instruments').innerHTML=d.instruments.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.desc}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
