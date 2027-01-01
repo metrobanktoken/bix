@@ -12,33 +12,48 @@
   <nav class="dgr-nav"><a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="energy.html" class="active">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a></nav>
   <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
 </header>
+
+<div class="contract-bar">
+  <b>$BIX Mint:</b> <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code>
+  <a class="btn" href="buy.html">Buy $BIX first →</a>
+</div>
+
 <div class="ticker-wrap"><div class="ticker"></div></div>
 
+<header class="hero hero-bg" style="background-image:url('energy_bg_1920x1080.png')">
+  <h1>GREEN <span>ENERGY</span></h1>
+  <p class="tag">Equipment, technology descriptions and global green energy bank.</p>
+</header>
+
 <div class="dgr-main">
+  <img src="energy_banner_1920x1080.png" alt="Energy banner" class="page-banner">
   <section class="section">
-    <h2>Green Energy Marketplace</h2>
-    <p class="lead">Equipment, technology descriptions and a global green energy bank.</p>
-    <h3>Equipment</h3>
+    <h2>Equipment</h2>
     <div class="grid" id="eq"></div>
   </section>
   <section class="section">
-    <h3>Global Green Energy Bank</h3>
+    <h2>Global Green Energy Bank</h2>
     <div class="grid" id="banks"></div>
   </section>
   <section class="section">
-    <h3>Technologies</h3>
+    <h2>Technologies</h2>
     <div class="grid" id="tech"></div>
+  </section>
+  <section class="section media-block">
+    <img src="energy_equipment_1080x1080.png" alt="Equipment" class="og-preview">
   </section>
 </div>
 
-<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a></footer>
-<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="data-energy.js"></script>
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$BIX Mint: <code>BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb</code></footer>
+<script src="theme.js"></script><script src="counters.js"></script><script src="ticker.js"></script><script src="ticker-bottom.js"></script><script src="data-energy.js"></script>
 <script>
 (function(){
   const d=window.DGR_ENERGY;if(!d)return;
-  document.getElementById('eq').innerHTML=d.equipment.map(e=>`<div class="card"><div class="label">${e.company}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
-  document.getElementById('banks').innerHTML=d.banks.map(e=>`<div class="card"><div class="label">${e.country}</div><div class="value">${e.name}</div><div class="sub">${e.capacity}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div></div>`).join('');
-  document.getElementById('tech').innerHTML=d.technologies.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.desc}</div></div>`).join('');
+  document.getElementById('eq').innerHTML=d.equipment.map(e=>`<div class="card"><div class="label">${e.company}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('banks').innerHTML=d.banks.map(e=>`<div class="card"><div class="label">${e.country}</div><div class="value">${e.name}</div><div class="sub">${e.capacity}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $BIX first →</a></div></div>`).join('');
+  document.getElementById('tech').innerHTML=d.technologies.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="desc">${e.desc}</div></div>`).join('');
 })();
 </script>
 </body>
