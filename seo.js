@@ -1,77 +1,58 @@
-/* seo.js — auto SEO meta, canonical, Open Graph, Twitter, JSON-LD */
+/* seo.js — auto SEO + JSON-LD for $BIX / Depleted Gems RWA */
 (function () {
   const DOMAIN = 'https://metrobanktoken.github.io/bix';
+  const CONTRACT = 'BHQbJA4GzUywYccMgFKay6oc89ao4GJaXAmdTCtkZ3rb';
 
   const PAGE_META = {
     'index.html': {
-      title: 'Depleted Gems RWA — Terminal',
-      description: 'RWA token ecosystem for depleted gemstones, green energy, carbon credits, AI and Islamic finance.',
-      image: 'index_og_1200x630.png',
-      type: 'website',
-      jsonld: 'WebSite'
+      title: 'Bixbite Legacy ($BIX) — Depleted Gems RWA',
+      description: '$BIX fixed-supply RWA token backed by certified red beryl (bixbite) from the closed Wah Wah Mountains mine in Utah, USA. Ethereum ↔ BSC ↔ Solana.',
+      image: 'index_og_1200x630.png', type: 'website', jsonld: 'WebSite'
     },
     'tokens.html': {
       title: 'All Tokens — Depleted Gems RWA',
-      description: 'Six fixed-supply RWA tokens: $BIX, $BENI, $ALEX, $LARI, $PARA, $TANZ.',
-      image: 'tokens_og_1200x630.png',
-      type: 'website',
-      jsonld: 'ItemList'
+      description: 'Fixed-supply RWA tokens: $BIX, $ALEX, $BENI, $LARI, $PARA, $TANZ, $DEPO, $CREDIT, $AJR.',
+      image: 'tokens_og_1200x630.png', type: 'website', jsonld: 'ItemList'
     },
     'token-bix.html': {
       title: '$BIX — Bixbite Legacy RWA Passport',
-      description: '$BIX fixed-supply RWA token backed by certified red beryl from Wah Wah Mountains, Utah.',
-      image: 'bix_passport_og_1200x630.png',
-      type: 'product',
-      jsonld: 'Product'
+      description: '$BIX RWA passport, certificate, pools. Mint: ' + CONTRACT,
+      image: 'bix_passport_og_1200x630.png', type: 'product', jsonld: 'FinancialProduct'
     },
     'energy.html': {
       title: 'Green Energy Marketplace — Depleted Gems RWA',
       description: 'Equipment, technologies and global green energy bank.',
-      image: 'energy_og_1200x630.png',
-      type: 'website',
-      jsonld: 'CollectionPage'
+      image: 'energy_og_1200x630.png', type: 'website', jsonld: 'CollectionPage'
     },
     'carbon.html': {
       title: 'Carbon Credits Marketplace — Depleted Gems RWA',
-      description: 'Voluntary, compliance and removal carbon credits. Registries and exchanges.',
-      image: 'carbon_og_1200x630.png',
-      type: 'website',
-      jsonld: 'CollectionPage'
+      description: 'Voluntary, compliance and removal carbon credits.',
+      image: 'carbon_og_1200x630.png', type: 'website', jsonld: 'CollectionPage'
     },
     'gems.html': {
       title: 'Rare Gems Marketplace — Depleted Gems RWA',
-      description: 'Certified rare gemstones, graders, secure storage, logistics and auctions.',
-      image: 'gems_og_1200x630.png',
-      type: 'website',
-      jsonld: 'CollectionPage'
+      description: 'Certified rare gemstones, graders, storage, logistics and auctions.',
+      image: 'gems_og_1200x630.png', type: 'website', jsonld: 'CollectionPage'
     },
     'ai.html': {
       title: 'AI Marketplace — Depleted Gems RWA',
       description: 'AI programs, robots, stocks, bonds, art.',
-      image: 'ai_og_1200x630.png',
-      type: 'website',
-      jsonld: 'CollectionPage'
+      image: 'ai_og_1200x630.png', type: 'website', jsonld: 'CollectionPage'
     },
     'invest.html': {
       title: 'Islamic Finance & Investments — Depleted Gems RWA',
       description: 'Islamic finance, fintech and halal investments.',
-      image: 'invest_og_1200x630.png',
-      type: 'website',
-      jsonld: 'CollectionPage'
+      image: 'invest_og_1200x630.png', type: 'website', jsonld: 'CollectionPage'
     },
     'buy.html': {
       title: '200+ Ways to Buy $BIX — Depleted Gems RWA',
       description: 'Buy $BIX via SWIFT, SEPA, Visa, Mastercard, crypto, P2P, wallets and more.',
-      image: 'buy_og_1200x630.png',
-      type: 'website',
-      jsonld: 'HowTo'
+      image: 'buy_og_1200x630.png', type: 'website', jsonld: 'HowTo'
     },
     'whitepaper.html': {
       title: 'Whitepaper — Depleted Gems RWA',
       description: 'Full whitepaper of Depleted Gems RWA ecosystem.',
-      image: 'whitepaper_og_1200x630.png',
-      type: 'article',
-      jsonld: 'Article'
+      image: 'whitepaper_og_1200x630.png', type: 'article', jsonld: 'Article'
     }
   };
 
@@ -144,8 +125,13 @@
       name: 'Depleted Gems RWA',
       url: DOMAIN,
       email: 'blackrocktokens@gmail.com',
-      logo: `${DOMAIN}/ecosystem_logo_512.png`,
-      sameAs: []
+      logo: `${DOMAIN}/bix_logo_512.png`,
+      sameAs: [
+        'https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe',
+        'https://www.geckoterminal.com/solana/pools/2DmDezskSQQyjwEW9LW34ZcKiWKwgrc1RpcEMsB2zq5t',
+        'https://app.uniswap.org/explore/tokens/solana/' + CONTRACT,
+        'https://opensea.io/token/solana/' + CONTRACT
+      ]
     });
 
     injectJsonLd({
@@ -169,21 +155,31 @@
       ]
     });
 
-    if (meta.jsonld === 'Product') {
+    if (meta.jsonld === 'FinancialProduct') {
       injectJsonLd({
         '@context': 'https://schema.org',
-        '@type': 'Product',
+        '@type': 'FinancialProduct',
         name: 'Bixbite Legacy ($BIX)',
         description: meta.description,
         image: img,
-        brand: { '@type': 'Brand', name: 'Depleted Gems RWA' },
+        url: `${DOMAIN}/token-bix.html`,
+        category: 'Cryptocurrency',
+        provider: { '@type': 'Organization', name: 'Depleted Gems RWA', url: DOMAIN },
+        tickerSymbol: 'BIX',
+        identifier: CONTRACT,
         offers: {
           '@type': 'Offer',
           priceCurrency: 'USD',
           price: '0.0101',
           availability: 'https://schema.org/InStock',
           url: `${DOMAIN}/token-bix.html`
-        }
+        },
+        sameAs: [
+          'https://www.geckoterminal.com/solana/pools/6EGufKc2mfUuWWVRLkCA3vgC66fEhUcoSAHJLY9YM5oe',
+          'https://www.geckoterminal.com/solana/pools/2DmDezskSQQyjwEW9LW34ZcKiWKwgrc1RpcEMsB2zq5t',
+          'https://app.uniswap.org/explore/tokens/solana/' + CONTRACT,
+          'https://opensea.io/token/solana/' + CONTRACT
+        ]
       });
     }
 
@@ -192,12 +188,15 @@
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Bixbite Legacy ($BIX)' },
-          { '@type': 'ListItem', position: 2, name: 'Benitoite Reserve ($BENI)' },
-          { '@type': 'ListItem', position: 3, name: 'Alexandrite Ural ($ALEX)' },
-          { '@type': 'ListItem', position: 4, name: 'Larimar Depleted ($LARI)' },
-          { '@type': 'ListItem', position: 5, name: 'Paraiba Legacy ($PARA)' },
-          { '@type': 'ListItem', position: 6, name: 'Tanzanite Limit ($TANZ)' }
+          { '@type': 'ListItem', position: 1, name: 'Bixbite Legacy ($BIX)', url: 'https://metrobanktoken.github.io/bix/' },
+          { '@type': 'ListItem', position: 2, name: 'Alexandrite Ural ($ALEX)', url: 'https://metrobanktoken.github.io/alex/' },
+          { '@type': 'ListItem', position: 3, name: 'Benitoite Reserve ($BENI)', url: 'https://metrobanktoken.github.io/beni/' },
+          { '@type': 'ListItem', position: 4, name: 'Larimar Depleted ($LARI)', url: 'https://metrobanktoken.github.io/lari/' },
+          { '@type': 'ListItem', position: 5, name: 'Paraiba Legacy ($PARA)', url: 'https://metrobanktoken.github.io/para/' },
+          { '@type': 'ListItem', position: 6, name: 'Tanzanite Limit ($TANZ)', url: 'https://metrobanktoken.github.io/tanz/' },
+          { '@type': 'ListItem', position: 7, name: 'Depo ($DEPO)', url: 'https://metrobanktoken.github.io/depo/' },
+          { '@type': 'ListItem', position: 8, name: 'Credit ($CREDIT)', url: 'https://metrobanktoken.github.io/credit/' },
+          { '@type': 'ListItem', position: 9, name: 'Ajr ($AJR)', url: 'https://metrobanktoken.github.io/ajr/' }
         ]
       });
     }
@@ -223,15 +222,16 @@
         description: meta.description,
         image: img,
         author: { '@type': 'Organization', name: 'Depleted Gems RWA' },
-        publisher: { '@type': 'Organization', name: 'Depleted Gems RWA', logo: { '@type': 'ImageObject', url: `${DOMAIN}/ecosystem_logo_512.png` } },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Depleted Gems RWA',
+          logo: { '@type': 'ImageObject', url: `${DOMAIN}/bix_logo_512.png` }
+        },
         datePublished: new Date().toISOString()
       });
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
-  } else {
-    run();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
